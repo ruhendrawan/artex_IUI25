@@ -1,0 +1,35 @@
+# === ArtEx Timeline Analysis Config ===
+# Path to a SQLite database file *or* to CSV files (set one of the two blocks below).
+# If both are present, 'sqlite' takes precedence.
+
+sqlite:
+  path: "/Users/rully/Downloads/database.sqlite"   # change to the path of your SQLite DB
+
+csv:
+  event_logs: "./event_logs.csv"        # optional fallback
+  user_profiles: "./user_profiles.csv"  # optional fallback
+
+# Time bin size in minutes for aggregations
+bin_minutes: 1
+
+# Events of interest (canonical labels mapped to event_type values in the DB)
+events:
+  rating: ["explore:rated", "collection:rate", "collection:unrate"]
+  collection_add: ["collection:add"]
+  collection_remove: ["collection:remove"]
+  refresh: ["recommendation:refresh", "recommendation:refresh_data"]
+  explore: ["gallery:explore", "gallery:explore_more", "gallery:lookup", "gallery:image", "gallery:image_description"]
+  system_start: ["system:started"]
+  system_finish: ["system:finished"]
+
+# Slider fields (and aliases) to track absolute values and deltas
+sliders:
+  popularity: ["collection:popularity"]
+  diversity: ["collection:diversity"]
+  diversity_aspects: ["collection:diversity_tech", "collection:diversity_type", "collection:diversity_country", "collection:diversity_time"]
+
+# Whether event_data is numeric for sliders (set True if values such as 1..5 are recorded)
+event_data_is_numeric: true
+
+# Output directory for generated charts and intermediate datasets
+output_dir: "./output"
